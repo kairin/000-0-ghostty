@@ -40,7 +40,7 @@ flowchart TB
 Solid arrows show operational connections. Dotted arrows show guidance, navigation, or support.
 
 
-Workspace policies and STE writing rules apply to all nine core repositories. The manifest lists all nine.
+Workspace policies and STE writing rules apply to all ten core repositories. The manifest lists all ten.
 
 # 000-0-ghostty
 
@@ -284,7 +284,7 @@ and installer automatically when needed.
 
 ```mermaid
 flowchart TD
-    A["update · 000-0-ai"] --> B["Sync nine core repos and restore local work"]
+    A["update · 000-0-ai"] --> B["Sync ten core repos and restore local work"]
     B --> C["Check published updater and restart if newer"]
     C --> D["Check required dev tools · 000-0-dotfiles"]
     D --> E["Repair missing or broken tools, then check again"]
