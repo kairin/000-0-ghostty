@@ -247,8 +247,10 @@ skills and the reminder hook. See the shared
 - **Bash integration.** Ghostty cannot inject its bash integration from the
   Flatpak, because the sandbox cannot open the Flatpak install folder. It
   logs `shell could not be detected`. `bashrc.d/90-ghostty.sh` sources the
-  same file from the host. This turns on the `sudo`, `ssh-env` and `title`
-  features in `config.ghostty`. The file name starts with `90-` so that it
+  same file from the host. This turns on the `sudo` and `title` features in
+  `config.ghostty`. The SSH features require a Ghostty executable available
+  to Bash at `$GHOSTTY_BIN_DIR/ghostty`. When that path is missing, Bash uses
+  its normal SSH command. The file name starts with `90-` so that it
   loads before ble.sh attaches. Tested on 2026-10-11 with ble.sh, Starship
   and atuin: all Ghostty hooks are active.
 - **TERM.** Ghostty sets `TERM=xterm-ghostty` and points `TERMINFO` to a host

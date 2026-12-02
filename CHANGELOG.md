@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-03
+
+- Use host OpenSSH when the Ghostty Flatpak starts Bash without a Ghostty
+  executable available to the shell.
+
 ## 2026-11-16: Current updater 1.0.039
 
 - README: the updater release is 1.0.039 (#295, #296 and #297 moved it from
