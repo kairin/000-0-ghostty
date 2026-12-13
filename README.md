@@ -199,9 +199,12 @@ Ubuntu setup is outside these instructions.
 
 ## Update
 
-The updater release is **1.0.044**, owned and published by
-`000-0-ai` as
-[`update-v1.0.044`](https://github.com/kairin/000-0-ai/releases/tag/update-v1.0.044).
+**Unpublished candidate.** The following release note and link apply only after verification and publication.
+
+> The updater release is **1.0.046**, owned by `000-0-ai` and tagged
+> [`update-v1.0.046`](https://github.com/kairin/000-0-ai/releases/tag/update-v1.0.046).
+
+Mailbox enrollment is optional and does not change the Ghostty build policy.
 See its [installed-file inventory](../000-0-ai/README.md#installed-files) for
 all destinations. Both installation modes copy the command and fingerprint
 metadata; full installation also refreshes shared instructions, catalogued
