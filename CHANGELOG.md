@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-15: Current updater 1.0.047
+
+- README: sync the current updater release to `1.0.047` (`update-v1.0.047`).
+
 ## 2026-12-15: Current updater 1.0.046 and future considerations
 
 - README: sync the current updater release to `1.0.046` (`update-v1.0.046`), list
