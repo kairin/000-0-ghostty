@@ -77,6 +77,8 @@ The map is in the private workspace repository; GitHub access is required.
 | `000-0-workspace` | 0 | All repositories in `~/Apps` stay healthy and consistent | [000-0-workspace](https://github.com/kairin/000-0-workspace) |
 | `000-0-tables` | 0 | You never research the same database question twice, and what you know links across repositories | [000-0-tables](https://github.com/kairin/000-0-tables) |
 | **000-0-ghostty** | 0 | The terminal is current, verified and the same on every computer | [000-0-ghostty](https://github.com/kairin/000-0-ghostty) |
+| `000-0-tmux-cheat-sheet` | 0 | Persistent terminal and agent sessions | [000-0-tmux-cheat-sheet](https://github.com/kairin/000-0-tmux-cheat-sheet) |
+| `000-0-manifest-core` | 0 | Public setup guide and bootstrap script | [000-0-manifest-core](https://github.com/kairin/000-0-manifest-core) |
 | `000-111-learn` | 111 | Write very small, fast programs that run close to the hardware | [000-111-learn](https://github.com/kairin/000-111-learn) |
 <!-- key-information:end -->
 
@@ -199,10 +201,8 @@ Ubuntu setup is outside these instructions.
 
 ## Update
 
-**Unpublished candidate.** The following release note and link apply only after verification and publication.
-
-> The updater release is **1.0.046**, owned by `000-0-ai` and tagged
-> [`update-v1.0.046`](https://github.com/kairin/000-0-ai/releases/tag/update-v1.0.046).
+> The updater release is **1.0.045**, owned by `000-0-ai` and tagged
+> [`update-v1.0.045`](https://github.com/kairin/000-0-ai/releases/tag/update-v1.0.045).
 
 Mailbox enrollment is optional and does not change the Ghostty build policy.
 See its [installed-file inventory](../000-0-ai/README.md#installed-files) for
@@ -294,6 +294,7 @@ flowchart TD
     C --> D["Check required dev tools · 000-0-dotfiles"]
     D --> E["Repair missing or broken tools, then check again"]
     E --> F["Update selected AI tools, Bash tools, Ghostty and Kitty"]
+    F --> G["Check Ghostty primary font (ghostty config) and report terminal summary"]
 ```
 
 Read `../000-0-workspace/docs/update-and-development-tools.md` for commands,
@@ -324,3 +325,30 @@ Ghostty updates remain part of the updater in `000-0-ai`.
 The shared Node.js LTS policy does not change Ghostty release selection.
 
 See the [office installation record and shared version policy](../000-0-workspace/docs/office-toolset-2026-10-15.md).
+
+## Future considerations
+
+The `update` command and its build/install adapters are owned by `000-0-ai` (with
+font config helpers in `000-0-dotfiles`). The following gaps are recorded for
+future consideration:
+
+- **Flatpak branch and tag discovery (`GH-01`):** `update` hardcodes the `tip`
+  Flatpak branch (`app/com.mitchellh.ghostty/<arch>/tip`) and inspects only the
+  first 100 tags returned by GitHub for `ghostty-org/ghostty`. Future updates
+  could read the target branch from the verified Flatpak manifest and paginate
+  tag discovery if tags exceed 100.
+- **Configuration parity scope (`GH-02`):** `ghostty config` checks and updates
+  only the primary `font-family` line in `config.ghostty`. Changes to keybinds,
+  `shell-integration-features`, `scrollback-limit`, or `bashrc.d/90-ghostty.sh`
+  are not checked or synced by `update`.
+- **Wayland, Asahi, and Flatpak runtime updates (`GH-03`, `GH-04`):** `update`
+  measures OpenGL via `glxinfo -B`, which needs X11/XWayland and returns unknown
+  on pure Wayland; on Asahi KDE/Wayland, Ghostty logs `desktop env: other`.
+  Also, when the installed Ghostty version matches the target tag, `update` does
+  not refresh Flatpak GNOME runtimes or Mesa GL extensions.
+- **Zig compiler gate and Kitty on `aarch64` (`GH-05`, `GH-06`):** Ghostty
+  builds in `000-0-ai` fail closed (`CompilerRefused`) unless `build.zig.zon`
+  declares a plain `X.Y.Z` `.minimum_zig_version`. For Kitty, source-build
+  fallback is intentionally limited to `rhel` on `x86_64` per owner policy;
+  `aarch64` hosts (including Fedora Asahi Remix with 16k kernel pages) use the
+  digest-verified release binary only.

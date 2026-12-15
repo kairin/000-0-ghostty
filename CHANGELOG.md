@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-15: Current updater 1.0.045 and future considerations
+
+- README: sync the current updater release to `1.0.045` (`update-v1.0.045`), list
+  all 10 core repositories in the Key Information table, and include
+  `ghostty config` and `terminal` summary steps in the workflow diagram.
+- README: add the Future considerations subsection (`GH-01`..`GH-06`).
+- AGENTS.md: include Fedora Asahi Remix (`aarch64`) alongside RHEL 10 in the
+  project overview.
+
 ## 2026-12-03
 
 - Use host OpenSSH when the Ghostty Flatpak starts Bash without a Ghostty
