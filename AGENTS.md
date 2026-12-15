@@ -14,10 +14,10 @@ when the owner explicitly asks.
 
 ## Project overview
 
-This repository holds the Ghostty terminal configuration for RHEL 10 and the
-facts about how Ghostty is installed. Ghostty is the user Flatpak
-`com.mitchellh.ghostty`, built from the signed release with Ghostty's own
-Flatpak manifest. The README explains why.
+This repository holds the Ghostty terminal configuration for RHEL 10 and
+Fedora Asahi Remix (aarch64), and the facts about how Ghostty is installed.
+Ghostty is the user Flatpak `com.mitchellh.ghostty`, built from the signed release
+with Ghostty's own Flatpak manifest. The README explains why.
 
 This repository has no install script, hook or skill. Do not add them here.
 They are in other core repositories:
