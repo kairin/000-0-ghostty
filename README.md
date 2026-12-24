@@ -201,8 +201,8 @@ Ubuntu setup is outside these instructions.
 
 ## Update
 
-> The updater release is **1.0.057**, owned by `000-0-ai` and tagged
-> [`update-v1.0.057`](https://github.com/kairin/000-0-ai/releases/tag/update-v1.0.057).
+> The updater release is **1.0.058**, owned by `000-0-ai` and tagged
+> [`update-v1.0.058`](https://github.com/kairin/000-0-ai/releases/tag/update-v1.0.058).
 
 Mailbox enrollment is optional and does not change the Ghostty build policy.
 See its [installed-file inventory](../000-0-ai/README.md#installed-files) for
